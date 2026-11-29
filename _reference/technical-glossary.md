@@ -198,6 +198,20 @@ See also: [DPMI host](#dpmi-host)
 Comes up in: [Why Don't PCI Sound Cards Work on a Modern PC?]({% post_url 2026-10-26-why-pci-sound-cards-dont-work-in-dos-on-modern-pcs %}), [Finding the Fastest Possible DOS PC]({% post_url 2026-11-15-finding-the-fastest-possible-dos-pc %})
 
 
+### VCPI {#vcpi}
+
+Virtual Control Program Interface: a standard from the late 1980s that lets a protected-mode DOS program run alongside an expanded memory manager such as `EMM386`. The memory manager already has the CPU in protected mode, so VCPI is how it hands control over without the two fighting. Without it, a program that needs protected mode can't load while the memory manager is active.
+
+See also: [XMS](#xms), [DPMI host](#dpmi-host)
+
+
+### XMS {#xms}
+
+Extended Memory Specification: the standard way for DOS programs to use memory above the first megabyte. A driver such as `HIMEM.SYS` (or `HIMEMX` on FreeDOS) manages it and hands it out on request. A modern PC can offer DOS gigabytes of it, which is more than some 1990s software can cope with.
+
+See also: [VCPI](#vcpi)
+
+
 ### Related on this site
 
 - [Get PCI Sound Cards Working on a Modern PC]({% link _projects/get-pci-sound-cards-working-on-a-modern-pc.md %})

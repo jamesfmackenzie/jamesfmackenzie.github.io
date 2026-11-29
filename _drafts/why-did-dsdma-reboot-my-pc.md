@@ -18,9 +18,7 @@ When a game plays a digitised sound, it doesn't send the samples to the card its
 
 On an ISA card, that was easy. There was a wire running from the card straight to the 8237.
 
-A PCI card has no such wire. The game still writes its DMA settings to the 8237's ports, and on a modern PC there's still an 8237 inside the chipset to receive them. But that's where they stop. Unlike 220h and 388h, the chipset claims those ports for itself, so subtractive decode never sends them on. The card never hears a thing.
-
-<!-- TODO: link the Intel datasheet section that says the DMA ranges are decoded internally (solo1-re finding 11). -->
+A PCI card has no such wire. The game still writes its DMA settings to the 8237's ports, and on a modern PC there's still an 8237 inside the chipset to receive them. But that's where they stop. Unlike 220h and 388h, the chipset [claims those ports for itself]({% link _reference/technical-glossary.md %}#positive-decode). [Intel's datasheet](https://www.intel.com/content/dam/www/public/us/en/documents/datasheets/8-series-chipset-pch-datasheet.pdf) lists every one of them under its own DMA controller (Table 9-2), so subtractive decode never sends them on. The card never hears a thing.
 
 
 ### The card has its own DMA controller
@@ -59,9 +57,9 @@ My first thought was the motherboard. Server boards like this one have a watchdo
 
 ### Too much memory!
 
-It turns out this is a well-known `DSDMA` bug. Searching Vogons, I found people hitting the same instant reboot, and the cause: **too much memory**. `DSDMA` dates from 1999, and it falls over when there's too much extended memory (XMS) available. People reported capping it at about 512MB.
+It turns out this is a known `DSDMA` bug. Searching Vogons, I found [this tip from 2020](https://www.vogons.org/viewtopic.php?p=907658#p907658): "you'll either want to have himem limit visible memory to 512mb or less or DSDMA will reboot your machine."
 
-<!-- TODO: link the Vogons thread. The vault records the finding but not the URL. -->
+So the cause was **too much memory**! `DSDMA` dates from 1999, and it falls over when there's too much [extended memory (XMS)]({% link _reference/technical-glossary.md %}#xms) available.
 
 The X10SAE has 32GB, and DOS was offering about 3.5GB of it. Way too much!
 
@@ -72,7 +70,7 @@ That was too far the other way. `DSDMA` stopped rebooting, but now it wouldn't l
 ![The X10SAE's screen. LOADTSR.BAT fails with "DOS/16M error: [40] not enough available extended memory (XMIN)", then DSDMA says it "requires an expanded memory manager such as EMM386.EXE with VCPI support".](/img/x10sae-dsdma-xmin-and-vcpi-errors.jpg)
 *Two errors at once: not enough memory, and no VCPI.*
 
-Two errors. The first says 64MB is below the minimum `DSDMA` needs. The second asks for an "expanded memory manager… with VCPI support".
+Two errors. The first says 64MB is below the minimum `DSDMA` needs. The second asks for an "expanded memory manager… with [VCPI]({% link _reference/technical-glossary.md %}#vcpi) support".
 
 That second one makes sense once you know how `DSDMA` catches the game's writes. It uses the CPU's protected mode, through a memory manager like `EMM386`, to watch for accesses to the 8237's ports. My USB stick was booting `JEMMEX` with expanded memory turned off. So I swapped it for the full `JEMM386`.
 
