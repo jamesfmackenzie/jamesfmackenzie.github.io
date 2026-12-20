@@ -86,6 +86,35 @@ snapshotted from YouTube with `python3 tools/youtube-views.py` (dry run) /
    page on top adds nothing. `projects.html` lists these by `status:`
    (`in progress` / `completed`).
 
+**Series** — not a content type, but a field: posts that tell one story in order
+carry the same `series: "Name"` in their front matter (exact same text; a typo
+makes a second series). Only `_posts/` entries can be parts. Order is publish date;
+there are no part numbers. From that one field:
+
+- the post page shows the series name as the kicker, linked to the series'
+  project page when there is one (on a video or tweet post it follows the type:
+  "Video · Series");
+- home-feed cards show the same linked kicker (`index.html`, `infinite-jekyll.js`
+  and `all-posts.json`, which carries `seriesUrl`);
+- `feed.xml` adds an Atom `<category scheme=".../series/">` and a "Part of my
+  series" line; the `<head>` gets schema.org `BlogPosting` → `isPartOf` a
+  `CreativeWorkSeries`. Titles stay plain everywhere.
+
+The list of parts is placed by hand: put `{% include series-list.html %}` on its own
+line just above `### Related on this site` (above `More details:` on a project
+page). Nothing adds it automatically, so a series page without that line has no
+list. Under the heading "Posts in this series" it prints the published parts oldest
+first, the current one marked "(this post)". Only published posts are listed,
+so a draft is never linked.
+
+Page order is always: the page's own text → the series list → Related. The two
+lists are mutually exclusive: don't repeat the series posts, or the project page,
+in a series post's Related list (the kicker already links the project).
+
+A project page with the same `series:` value becomes the series' landing page. Its
+text stays a hand-written narrative, with hard-coded post links telling the story
+(preludes included); add a new post to the narrative once it's live.
+
 ## Repo mechanics
 
 - **Jekyll.** Posts use `permalink: pretty` → `/YYYY/MM/DD/title/`. Named collections

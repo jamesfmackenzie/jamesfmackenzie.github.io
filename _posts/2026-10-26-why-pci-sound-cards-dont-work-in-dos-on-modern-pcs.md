@@ -4,6 +4,7 @@ title: "Why Don't PCI Sound Cards Work on a Modern PC?"
 date: '2026-10-26 23:00:00'
 summary: "I have a mission: play original DOS games at super high resolutions and frame rates. Graphics turned out to be easy. But sound is the real challenge. Here's why a late-90s PCI sound card won't just work in a modern PC."
 tags: [MS-DOS, PC, Posts, Retrocomputing, Sound Cards]
+series: "PCI Sound on a Modern PC"
 hero: isa-and-pci-sound-cards.jpg
 hero_alt: "An ISA sound card and a PCI Sound Blaster Live! 5.1, side by side"
 hero_caption: "My own cards: an Aztech ISA sound and modem card from 1997 (left), and a PCI Sound Blaster Live! 5.1 (right)."
@@ -101,10 +102,11 @@ First, research. I need to work out how each of these four problems might be sol
 That search continues in the next post: [Finding the Fastest Possible DOS PC]({% post_url 2026-11-15-finding-the-fastest-possible-dos-pc %}).
 
 
+{% include series-list.html %}
+
 ### Related on this site
 
 - [I Love Software Rendering]({% post_url 2026-10-13-i-love-software-rendering %})
-- [Finding the Fastest Possible DOS PC]({% post_url 2026-11-15-finding-the-fastest-possible-dos-pc %}) — the next post in the series
 - [SBEMU]({% link _software/sbemu.md %})
 - [SBEMU Just Killed Your DOS Gaming PC]({% post_url 2023-03-12-sbemu-just-killed-your-dos-gaming-pc %})
 - [I made 3Dfx Voodoo2 work on a modern PC!]({% post_url 2026-08-30-voodoo-2-on-a-modern-pc %})

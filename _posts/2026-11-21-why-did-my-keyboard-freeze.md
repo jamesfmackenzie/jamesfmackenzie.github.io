@@ -4,6 +4,7 @@ title: "Why Did My Keyboard Freeze?"
 summary: "I found the fastest motherboard and CPU that can (in theory!) still play MS-DOS games on an old-school, Sound Blaster compatible card. But on my first attempt, the keyboard froze solid. What gives?"
 date: '2026-11-21 12:00:00'
 tags: [MS-DOS, PC, Posts, Retrocomputing, Sound Cards]
+series: "PCI Sound on a Modern PC"
 hero: z87-pro-debug-root-port-sde-write.jpg
 hero_alt: "A DEBUG session on the Z87-PRO's monitor, setting the Subtractive Decode Enable bit on the chipset's root port"
 hero_caption: "The DEBUG session on my Z87-PRO that froze the keyboard."
@@ -243,11 +244,10 @@ So we have address routing working! The card answers at the right addresses, and
 And FM music works great. But digitised sound (the explosions and speech in most games) also needs the other two requirements: interrupts and DMA. That's the next post.
 
 
+{% include series-list.html %}
+
 ### Related on this site
 
-- [Get PCI Sound Cards Working on a Modern PC]({% link _projects/get-pci-sound-cards-working-on-a-modern-pc.md %}) — the project this post is part of
-- [Finding the Fastest Possible DOS PC]({% post_url 2026-11-15-finding-the-fastest-possible-dos-pc %})
-- [Why Don't PCI Sound Cards Work on a Modern PC?]({% post_url 2026-10-26-why-pci-sound-cards-dont-work-in-dos-on-modern-pcs %})
 - [Supermicro X10SAE]({% link _hardware/supermicro-x10sae.md %})
 - [Yamaha YMF724]({% link _hardware/yamaha-ymf724.md %})
 - [Technical Glossary]({% link _reference/technical-glossary.md %})

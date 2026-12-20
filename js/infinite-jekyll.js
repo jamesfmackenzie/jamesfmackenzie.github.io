@@ -97,12 +97,18 @@ $(function () {
         }).join(", ")
       : "";
 
+    var seriesFragment = postToAppend.series
+      ? "<p class=\"kicker\">" + (postToAppend.seriesUrl
+          ? "<a href=\"" + postToAppend.seriesUrl + "\">" + postToAppend.series + "</a>"
+          : postToAppend.series) + "</p>"
+      : "";
+
     var htmlFragment = "";
 
     if (postToAppend.layout == "tweet") {
       var statsFragment = statsHtml(postToAppend.stats);
       htmlFragment =
-        "<div class=\"row\">" +
+        "<div class=\"row\">" + seriesFragment +
         "<p class=\"feed-meta\">Tweet &nbsp;&middot;&nbsp; <time>" + postToAppend.date + "</time></p>" +
         summaryFragment +
         "<blockquote class=\"twitter-title-quote\"><a href=\"" + postToAppend.url + "\"><span lang=\"en\" dir=\"ltr\">" + postToAppend.title + "</span>" + statsFragment + "</a></blockquote>" +
@@ -110,7 +116,7 @@ $(function () {
     }
     else if (postToAppend.layout == "youtube") {
       htmlFragment =
-        "<div class=\"row\">" +
+        "<div class=\"row\">" + seriesFragment +
         "<h2><a href=\"" + postToAppend.url + "\">" + postToAppend.title + "</a></h2>" +
         summaryFragment +
         "<p class=\"feed-meta\">Video &nbsp;&middot;&nbsp; <time>" + postToAppend.date + "</time>" + tagsSuffix + "</p>" +
@@ -124,7 +130,7 @@ $(function () {
         ? "<img class=\"feed-thumb\" src=\"/img/" + postToAppend.image + "\" alt=\"" + postToAppend.title + "\" />"
         : "";
       htmlFragment =
-        "<div class=\"row\">" +
+        "<div class=\"row\">" + seriesFragment +
         "<h2><a href=\"" + url + "\">" + postToAppend.title + "</a></h2>" +
         summaryFragment +
         "<p class=\"feed-meta\"><time>" + postToAppend.date + "</time>" + tagsSuffix + "</p>" +

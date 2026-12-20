@@ -8,9 +8,10 @@
 {% endcase %}
 {% if kicker == nil and page.layout == 'youtube' %}{% assign kicker = 'Video' %}{% endif %}
 {% if kicker == nil and page.layout == 'tweet' %}{% assign kicker = 'Tweet' %}{% endif %}
+{% assign kicker_series = nil %}{% if page.series and page.collection == "posts" %}{% assign kicker_series = page.series %}{% assign kicker_project = site.projects | where: "series", page.series | first %}{% endif %}
 <header class="intro">
 	<div class="row">
-		{% if kicker %}<p class="kicker">{{ kicker }}</p>{% endif %}
+		{% if kicker or kicker_series %}<p class="kicker">{{ kicker }}{% if kicker and kicker_series %} &middot; {% endif %}{% if kicker_series %}{% if kicker_project %}<a href="{{ kicker_project.url }}">{{ kicker_series }}</a>{% else %}{{ kicker_series }}{% endif %}{% endif %}</p>{% endif %}
 		<h1>{{ page.title }}</h1>
 		{% if page.date or page.tags.size > 0 %}
 		<p class="meta">

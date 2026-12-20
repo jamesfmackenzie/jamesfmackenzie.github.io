@@ -1,0 +1,12 @@
+{% comment %}
+  Lists every published post in page.series, oldest first. Placed by hand, above
+  Related on a series post or above More details on its project page. Only
+  published posts are in site.posts, so drafts never get linked.
+{% endcomment %}
+{% assign series_posts = site.posts | where: "series", page.series | reverse %}
+<h3>Posts in this series</h3>
+<ol>
+	{% for post in series_posts %}
+	<li>{% if post.url == page.url %}{{ post.title | smartify }} (this post){% else %}<a href="{{ post.url }}">{{ post.title | smartify }}</a>{% endif %}</li>
+	{% endfor %}
+</ol>

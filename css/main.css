@@ -206,6 +206,8 @@ aside p {
   color: var(--accent);
   margin: 0 0 0.85rem;
 }
+.kicker a { color: inherit; text-decoration-line: none; }
+.kicker a:hover { color: var(--accent-hover); text-decoration-line: underline; }
 .intro .meta {
   margin: 0;
   max-width: var(--measure);

@@ -3,6 +3,7 @@ layout: post
 title: "Why Did DSDMA Reboot My PC?"
 summary: "FM music is playing from a real PCI sound card in DOS. Now for the hard part: digitised sound effects. Yamaha wrote a tool for exactly this back in 1999. On my Haswell Xeon, it rebooted the PC instantly. What gives?"
 tags: [MS-DOS, PC, Posts, Retrocomputing, Sound Cards]
+series: "PCI Sound on a Modern PC"
 ---
 <!-- DRAFT: post 4 of the five-post plan. Working title; alternatives in the session. -->
 <!-- TODO: hero. No Doom photo exists from this session; candidates are vault photo 54 (clean load) or a new shot of Doom running. -->
@@ -179,11 +180,10 @@ So the YMF724 works! Doom and Duke Nukem 3D both play with full sound, through a
 The YMF724 is the easy card, because Yamaha wrote `DSDMA` for it. Next, I tried a card with no such tool: the ESS Solo-1. That's the next post.
 
 
+{% include series-list.html %}
+
 ### Related on this site
 
-- [Get PCI Sound Cards Working on a Modern PC]({% link _projects/get-pci-sound-cards-working-on-a-modern-pc.md %}) — the project this post is part of
-- [Why Did My Keyboard Freeze?]({% post_url 2026-11-21-why-did-my-keyboard-freeze %})
-- [Why Don't PCI Sound Cards Work on a Modern PC?]({% post_url 2026-10-26-why-pci-sound-cards-dont-work-in-dos-on-modern-pcs %})
 - [Yamaha YMF724]({% link _hardware/yamaha-ymf724.md %})
 - [Supermicro X10SAE]({% link _hardware/supermicro-x10sae.md %})
 - [The Ugly Dell That Became My Dream Retro Gaming PC]({% post_url 2025-12-28-the-ugly-dell-optiplex-that-became-my-dream-retro-gaming-pc %})

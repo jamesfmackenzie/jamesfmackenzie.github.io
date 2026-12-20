@@ -4,6 +4,7 @@ title: "Finding the Fastest Possible DOS PC"
 date: '2026-11-15 00:00:00'
 summary: "I want to play DOS games on the fastest PC possible, with sound from a real late-90s PCI sound card. But somewhere along the way, PCs stopped being able to talk to these cards. So how fast can a DOS PC with a real sound card actually go?"
 tags: [MS-DOS, PC, Posts, Retrocomputing, Sound Cards]
+series: "PCI Sound on a Modern PC"
 hero: x10sae-bench-with-solo-1-in-pcie-to-pci-adapter.jpg
 hero_alt: "A Supermicro X10SAE motherboard on an open bench frame, with an ESS Solo-1 sound card in a PCIe-to-PCI adapter beside it and a multimeter in the corner"
 hero_caption: "My Supermicro X10SAE on the bench, with an ESS Solo-1 in a PCIe-to-PCI adapter."
@@ -137,11 +138,10 @@ The second phase is the bridge chips (i.e. the other half of the subtractive dec
 After that, we'll move onto the other items in our four problems — interrupts and DMA. Stay tuned!
 
 
+{% include series-list.html %}
+
 ### Related on this site
 
-- [Get PCI Sound Cards Working on a Modern PC]({% link _projects/get-pci-sound-cards-working-on-a-modern-pc.md %}) — the project this post is part of
-- [Why Did My Keyboard Freeze?]({% post_url 2026-11-21-why-did-my-keyboard-freeze %})
-- [Why Don't PCI Sound Cards Work on a Modern PC?]({% post_url 2026-10-26-why-pci-sound-cards-dont-work-in-dos-on-modern-pcs %})
 - [I Love Software Rendering]({% post_url 2026-10-13-i-love-software-rendering %})
 - [3Dfx Voodoo 2 on a Modern PC!]({% post_url 2023-04-15-3dfx-voodoo2-voodoo-2-on-a-modern-pc-core-i7 %})
 - [Doom on a Core i7 PC in native DOS, with SBEMU]({% post_url 2023-03-07-you-can-run-doom-on-a-core-i7-pc-in-native-dos-with-sbemu %})

@@ -10,6 +10,10 @@ layout: none
       "date": "{{ post.date | date: "%b %-d, %Y" }}",
       "summary": {{ post.summary | markdownify | strip_newlines | jsonify }},
       "layout": "{{ post.layout }}",
+	  {% if post.series %}
+	  "series": {{ post.series | jsonify }},
+	  {% assign series_project = site.projects | where: "series", post.series | first %}{% if series_project %}"seriesUrl": "{{ series_project.url }}",{% endif %}
+	  {% endif %}
 	  {% if post.layout == "tweet" %}
 	  "tweetId": "{{ post.tweetId }}",
 	  {% elsif post.layout == "youtube" %}
