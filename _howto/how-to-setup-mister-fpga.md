@@ -5,6 +5,7 @@ date: '2020-09-20 09:25:00:00'
 summary: How to install and configure your MiSTer to play the latest arcade, computer and game console cores ...
 image: mister-fpga-install.jpg
 tags: [Emulation, How To, MiSTer FPGA, Retrocomputing, Retrogaming]
+series: "Getting Started with MiSTer FPGA"
 ---
 
 Following on from the [hardware overview]({% post_url 2020-08-22-mister-fpga-introduction-and-hardware-overview %}), here's how to install and configure your MiSTer to play the latest arcade, computer and game console cores.
@@ -70,6 +71,8 @@ That completes the MiSTer setup. Next up: [Network Access and Copying Files]({% 
 allowfullscreen class="youtube-video"></iframe>
 </div>
 
+
+{% include series-list.html %}
 
 ### Related on this site
 

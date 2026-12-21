@@ -4,6 +4,7 @@ title: "WebAssembly Lesson 3: Emscripten Loops"
 date: '2019-12-03 21:06:00:00'
 summary: A deep-dive on Emscripten loops and Emterpreter
 tags: [How To, Programming, WebAssembly]
+series: "Learning WebAssembly"
 ---
 
 Games and other graphical apps often contain infinite loops to sequentially render animation frames to the screen:
@@ -173,6 +174,4 @@ When you run this sample, you'll immediately see the main issue with Emterpreter
 That's the end of Lesson 3! Next up: [FileIO]({% post_url 2019-12-08-webassembly-loading-files %})
 
 
-### Other Posts in this Series
-
-{% include webassembly-learning-series.md %}
+{% include series-list.html %}

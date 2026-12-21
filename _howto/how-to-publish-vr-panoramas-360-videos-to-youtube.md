@@ -4,6 +4,7 @@ title: Publishing VR Panoramas to YouTube
 date: '2019-09-08 21:43:00'
 summary: YouTube has built-in support for 360° videos, allowing you to tilt and pan around a scene, creating the fully immersive experience of “really being there” ...
 tags: [How To, VR Photography]
+series: "Shooting and Sharing VR Photos"
 ---
 
 YouTube has built-in support for <a href="https://creatoracademy.youtube.com/page/lesson/spherical-video#strategies-zippy-link-1" target="_blank">360° videos</a>, allowing you to tilt and pan around a scene, creating the fully immersive experience of "really being there"
@@ -61,4 +62,6 @@ On my PC, I found that Firefox and Edge and offered better performance than Chro
 <div class="youtube-container">
 <iframe src="https://www.youtube.com/embed/W1rKkSokIXU?rel=0" 
 allowfullscreen class="youtube-video"></iframe>
-</div> 
+</div>
+
+{% include series-list.html %}

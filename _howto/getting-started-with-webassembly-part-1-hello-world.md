@@ -4,6 +4,7 @@ title: "WebAssembly Lesson 1: Hello World"
 date: '2019-11-30 19:18:00:00'
 summary: What is WebAssembly? Emscripten? asm.js? Find out how to get started with WebAssembly and run some Hello World examples
 tags: [How To, Programming, WebAssembly]
+series: "Learning WebAssembly"
 ---
 
 I recently undertook my first WebAssembly project: [porting a C video game to the web browser]({% post_url 2019-10-28-commander-keen-ported-to-webassembly %}). I plan to record my learnings as a series of Lessons - each covering a major WebAssembly topic. Find Lesson 1 below
@@ -94,6 +95,4 @@ Congratulations! You're up and running with WebAssembly!
 Next time we'll look at [WebAssembly graphics with SDL]({% post_url 2019-12-01-webassembly-graphics-with-sdl %})
 
 
-### Other Posts in this Series
-
-{% include webassembly-learning-series.md %}
+{% include series-list.html %}

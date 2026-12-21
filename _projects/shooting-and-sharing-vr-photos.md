@@ -3,6 +3,7 @@ layout: post
 title: Shooting and Sharing VR Photos
 date: '2016-11-01 12:00:00'
 tags: [Projects, VR Photography]
+series: "Shooting and Sharing VR Photos"
 status: completed
 hero: shooting-and-sharing-vr-photos.jpg
 hero_alt: VR photo of the Louvre, Paris
@@ -29,15 +30,6 @@ After a deep dive over several weekends, here's what I learned:
 * Web viewers are also popular. Here's how to publish VR photos to [Photosyth]({% post_url 2016-10-28-publishing-equirectangular-360-vr-panorama-to-photosynth %}), [Facebook]({% post_url 2016-10-12-publishing-equirectangular-360-vr-panorama-to-facebook %}) and [YouTube]({% post_url  2019-09-08-publishing-360-photos-to-youtube %}).
 
 
-### Project Updates
-
-- [Publishing VR Panoramas to Facebook]({% post_url 2016-10-12-publishing-equirectangular-360-vr-panorama-to-facebook %}) - 12 Oct 2016
-- [Installing Hugin and Panotools on Windows]({% post_url 2016-10-17-installing-hugin-and-panotools-on-windows %}) - 17 Oct 2016
-- [Convert Equirectangular Projection to Cube Faces]({% post_url 2016-10-18-convert-equirectangular-projection-to-cube-faces %}) - 18 Oct 2016
-- [Publishing VR Panoramas to Photosynth]({% post_url 2016-10-28-publishing-equirectangular-360-vr-panorama-to-photosynth %}) - 28 Oct 2016
-- [What are .pano files?]({% post_url 2016-10-29-what-are-pano-files %}) - 29 Oct 2016
-- [Convert Equirectangular Projection to .Pano File]({% post_url 2016-10-30-convert-equirectangular-360-vr-panorama-to-pano-file %}) - 30 Oct 2016
-- [All You Need to Know about 360 VR Photos]({% post_url 2016-11-02-shooting-storing-and-sharing-vr-panormas %}) - 02 Nov 2016
-- [Publishing VR Panoramas to YouTube]({% post_url 2019-09-08-publishing-360-photos-to-youtube %}) - 08 Sep 2019
+{% include series-list.html %}
 
 <br />

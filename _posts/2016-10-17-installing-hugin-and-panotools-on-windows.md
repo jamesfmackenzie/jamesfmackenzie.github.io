@@ -4,6 +4,7 @@ title: Installing Hugin and Panotools on Windows
 date: '2016-10-17 20:36:00'
 summary: Hugin and Panotools are two hugely useful tools for image stitching and panorama processing in general ...
 tags: [How To, Posts, VR Photography]
+series: "Shooting and Sharing VR Photos"
 ---
 
 <a href="http://hugin.sourceforge.net/" target="_blank">Hugin</a> and <a href="http://panotools.sourceforge.net/" target="_blank">Panotools</a> are two hugely useful tools for image stitching and panorama processing in general.
@@ -52,6 +53,4 @@ Open a command prompt and type <code>nona</code>. You should see the following h
 
 That's it!
 
-### Other Posts in this Series
- 
-{% include vr-photography-series.md %}
+{% include series-list.html %}

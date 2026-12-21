@@ -5,6 +5,7 @@ date: '2016-10-29 17:59:00'
 summary: If you’re on the Windows platform, .pano files are probably the most convenient way to manage and share VR panoramas (aka “360 photos”) ...
 image: altered-pano-file.jpg
 tags: [Posts, VR Photography]
+series: "Shooting and Sharing VR Photos"
 ---
 
 If you're on the Windows platform, .pano files are probably the most convenient way to manage and share <a href="https://en.wikipedia.org/wiki/VR_photography" target="_blank">VR panoramas</a> (aka "360 photos").
@@ -180,9 +181,7 @@ C:\Temp\pano_example>copy new_pano.zip new_pano.pano
 
 That's it!
 
-### Other Posts in this Series
- 
-{% include vr-photography-series.md %}
+{% include series-list.html %}
 
 ### References
 

@@ -4,6 +4,7 @@ title: "WebAssembly Lesson 4: File System Access"
 date: '2019-12-08 00:00:02:00'
 summary: How does File IO work in WebAssembly?
 tags: [How To, Programming, WebAssembly]
+series: "Learning WebAssembly"
 ---
  
 JavaScript and WebAssembly do not have access to the host file system when run inside the sandboxed Web Browser environment
@@ -37,6 +38,4 @@ This will work the same as preloading, except the files under `asset_dir/` will 
 Find more detail on packaging files and the Emscripten virtual file system <a href="https://emscripten.org/docs/porting/files/packaging_files.html#packaging-files" target="_blank">here</a>
 
 
-### Other Posts in this Series
-
-{% include webassembly-learning-series.md %}
+{% include series-list.html %}

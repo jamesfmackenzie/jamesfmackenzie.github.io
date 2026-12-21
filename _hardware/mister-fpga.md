@@ -41,6 +41,7 @@ A bare DE10-Nano boots MiSTer, but you will want at least the SDRAM board — mo
 ### Related on this site
 
 - [MiSTer FPGA Part 1 – Intro and Hardware Overview]({% post_url 2020-08-22-mister-fpga-introduction-and-hardware-overview %})
+- [Getting Started with MiSTer FPGA]({% link _projects/getting-started-with-mister-fpga.md %}) — the hardware, setup and network access, in three parts
 - [How to Install and Set Up MiSTer FPGA]({% link _howto/how-to-setup-mister-fpga.md %})
 - [DOS Gaming on MiSTer FPGA]({% link _projects/ms-dos-gaming-on-mister-fpga-with-the-ao486-core.md %}) — DOS and Windows 95 gaming on the ao486 core, step by step
 

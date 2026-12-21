@@ -4,6 +4,7 @@ title: Convert Equirectangular Projection to .Pano File
 date: '2016-10-30 13:17:00'
 summary: With native support in the form of .pano files, the VR Photography experience in Windows is great ...
 tags: [How To, Posts, VR Photography]
+series: "Shooting and Sharing VR Photos"
 ---
 
 With native support in the form of [.pano files]({% post_url 2016-10-29-what-are-pano-files %}), the <a href="https://en.wikipedia.org/wiki/VR_photography" target="_blank">VR Photography</a> experience in Windows is great. 
@@ -33,9 +34,7 @@ Don't trust Photosynth with your data? Or just intellectually curious? If you'd 
 * You can generate these tiles using <a href="https://github.com/bdhurkett/PanoConverter" target="_blank">Ben Hurkett's PanoConverter</a>
 * Once you're done, you can <a href="{% post_url 2016-10-29-what-are-pano-files %}#cubezip">use 7-zip to reassemble your work back into a .pano file</a>
 
-### Other Posts in this Series
- 
-{% include vr-photography-series.md %}
+{% include series-list.html %}
 
 ### References
 

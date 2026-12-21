@@ -5,6 +5,7 @@ date: '2016-10-18 10:13:00'
 summary: Equirectangular and cube face projections are commonly used in 360 photo / VR panorama processing. Here’s how to convert from one to the other ...
 image: cubefaces.jpg
 tags: [How To, Posts, VR Photography]
+series: "Shooting and Sharing VR Photos"
 hero: equirectangular-pano.jpg
 hero_alt: Equirectangular source image
 ---
@@ -55,6 +56,4 @@ This will produce 6 images, one for each cube face:
 
 Job done!
 
-### Other Posts in this Series
- 
-{% include vr-photography-series.md %}
+{% include series-list.html %}

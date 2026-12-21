@@ -4,6 +4,7 @@ title: "MiSTer FPGA Part 1 – Intro and Hardware Overview"
 date: '2020-08-22 15:02:00:00'
 summary: MiSTer is an open project that aims to recreate various classic computers, game consoles and arcade machines using modern FPGA hardware. I plan to deep-dive on some of the retro computing cores – but first a project introduction and hardware overview ...
 tags: [Emulation, MiSTer FPGA, Posts, Retrocomputing, Retrogaming]
+series: "Getting Started with MiSTer FPGA"
 ---
 
 MiSTer is an open project that aims to recreate various classic computers, game consoles and arcade machines using modern FPGA hardware. I plan to deep-dive on some of the retro computing cores – but first a project introduction and hardware overview.
@@ -68,6 +69,4 @@ allowfullscreen class="youtube-video"></iframe>
 </div>
 
 
-### Posts in this Series
-
-{% include mister-fpga-post-series.md %}
+{% include series-list.html %}
