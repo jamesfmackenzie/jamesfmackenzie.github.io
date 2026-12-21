@@ -34,7 +34,7 @@ Address routing is where things get tricky. On a modern PC, the card sits behind
 ![Two rows. By default, a DOS game's write to 220h reaches the chipset's PCIe root port and is not forwarded to the PCIe-to-PCI bridge or the PCI sound card. With subtractive decode on at both hops, the unclaimed write is forwarded through the chipset and the bridge, and the card answers at 220h.](/img/chipset-and-bridge-hops-diagram.svg)
 *The two hops between the game and the card. By default, the write to 220h stops at the chipset.*
 
-The fix is an old idea called **[subtractive decode]({% link _reference/technical-glossary.md %}#subtractive-decode)**. This inverts the behaviour of the bridge and chipset. Instead of only forwarding its own claimed addresses, a bridge forwards *anything nobody else claimed*. Turn that on at both hops and 220h *should* fall through to the card.
+The fix is an old idea called **[subtractive decode]({% link _reference/technical-glossary.md %}#subtractive-decode)**. This inverts the behaviour of the bridge and chipset. Instead of only forwarding its own claimed addresses, a bridge forwards *anything nobody else claimed*. Turn that on at both hops and 220h *should* route through to the card.
 
 For a bridge, it's mostly a matter of choosing a PCIe-to-PCI adapter with the right chip. Subtractive decode is an optional feature, but the most common ASMedia and IDT chips both support it.
 

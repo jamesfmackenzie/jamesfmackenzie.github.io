@@ -59,9 +59,9 @@ But there's one catch on the chipset side. The 8-series chipset has several root
 
 Today, debugging usually means stepping through your code in an IDE. Back in the 1980s we had **[`DEBUG`]({% link _reference/technical-glossary.md %}#debug)**.
 
-It's a small program that came with MS-DOS from the very first version (FreeDOS has its own), and it allows you to debug raw machine state: memory, registers, and I/O ports.
+It's a small program that came with MS-DOS from the very first version, and it allows you to debug raw machine state: memory, registers, and I/O ports.
 
-That makes it handy for much more than finding bugs. You can type a few lines of assembly language with its `A` (assemble) command, set the CPU's registers with `R`, run the code with `G` (go), and see what the registers hold afterwards. In other words, it's a great way to poke at the hardware directly, built into DOS.
+That makes it handy for much more than finding bugs. You can type a few lines of assembly language with its `A` (assemble) command, set the CPU's registers with `R`, run the code with `G` (go), and see what the registers hold afterwards. In other words, it's a great way to poke at the hardware directly, built right into DOS.
 
 Time to get started!
 
@@ -71,6 +71,9 @@ Time to get started!
 For the sound card, I picked a [Yamaha YMF724]({% link _hardware/yamaha-ymf724.md %}). It's a late-90s PCI card, built to be [Sound Blaster]({% link _reference/technical-glossary.md %}#sound-blaster) compatible in DOS, with Yamaha's own FM synth on board. Its DOS driver package comes with a setup tool, `SETUPDS`, that turns on the card's [legacy mode]({% link _reference/technical-glossary.md %}#legacy-mode), plus a test program that plays FM music.
 
 The Z87-PRO has no PCI slots, so the card goes in a PCIe-to-PCI adapter: the same one from [my Voodoo 2 experiments]({% post_url 2023-04-15-3dfx-voodoo2-voodoo-2-on-a-modern-pc-core-i7 %}), with an ASM1083 bridge chip.
+
+<!-- TODO: photo of the Z87-PRO's own PCIe-to-PCI adapter (the blue one, chip marked ASM1083 BARV1011B3), ideally fitted in the Z87-PRO. Not img/pcie-to-pci-adapter-for-voodoo-2.jpg: that's a green board like the AM5 riser (B44H8511B3). -->
+
 
 The bridge came first. The goal is to turn on one bit: bit 6 of the ASM1083's register 40h. That takes three calls to the PCI BIOS:
 
@@ -234,7 +237,7 @@ With a usable keyboard, I ran Yamaha's FM test program once again. And *success*
 
 That's FM music from a PCI sound card, in DOS, on a Haswell Xeon. The writes to 388h (the FM chip's address) now make it through both hops to the card.
 
-So why did my keyboard freeze on the Z87-PRO? I still don't know. It could be the Port 60/64 Emulation setting, the different Super I/O chip (a Nuvoton NCT6776D, against the ASUS's NCT6791D), or something about that particular root port. I haven't been back to find out yet. For now, the [X10SAE]({% link _hardware/supermicro-x10sae.md %}) is the board I'll move ahead with.
+So why did my keyboard freeze on the Z87-PRO? I still don't know. It could be the Port 60/64 Emulation setting, the different Super I/O chip (a Nuvoton NCT6776D, against the ASUS's NCT6791D), or something about that particular root port. For now, the [X10SAE]({% link _hardware/supermicro-x10sae.md %}) is the board I'll move ahead with.
 
 
 ### What's next

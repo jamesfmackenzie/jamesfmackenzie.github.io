@@ -90,14 +90,14 @@ They go through the same four problems, but they solve every one in software:
 
 ### Why bother with the real hardware?
 
-I want to do this in hardware, not emulation. The emulators work well for most games, but they have known weak spots. They depend on a [DPMI host]({% link _reference/technical-glossary.md %}#dpmi-host) the game agrees to use, so a game that brings its own can slip past them. 16-bit protected-mode games need special handling, and people regularly report games that crash or freeze under them. And an emulated card can never be better than its emulation: VSBHDA's FM music, for example, is a software imitation of the chip.
+I want to do this in hardware, not emulation. The emulators work well for most games, but they have known weak spots. They depend on a [DPMI host]({% link _reference/technical-glossary.md %}#dpmi-host), so a game that brings its own DPMI host might not work. 16-bit protected-mode games need special handling, and people regularly report games that crash or freeze. Also, an emulated card can never be better than its emulation: VSBHDA's FM music, for example, is a software imitation of the real Yamaha OPL3 chip.
 
-A real card has none of those problems. If the card itself does the work, every game should just see a Sound Blaster. Wild success would be a fully hardware-native setup that beats the emulators on both reliability and authenticity. That's the hope, anyway.
+A real card has none of those problems. If the card itself works, we have a fully authentic solution. Wild success would be a fully hardware-native setup that runs on a modern PC, and beats the emulators on both reliability and authenticity. That's the hope, anyway.
 
 
 ### What's next
 
-First, research. I need to work out how each of these four problems might be solved on a modern machine, and, most importantly, find the fastest board that can run a PCI sound card in DOS at all.
+First, research. I need to work out how each of these four problems might be solved on a modern machine, and, most importantly, find the fastest board that can run a PCI sound card in DOS.
 
 That search continues in the next post: [Finding the Fastest Possible DOS PC]({% post_url 2026-11-15-finding-the-fastest-possible-dos-pc %}).
 
