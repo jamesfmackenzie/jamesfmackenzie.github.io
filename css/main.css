@@ -37,8 +37,9 @@
 
   /* layout */
   --wrap:      58rem;   /* 928px — header, footer, feed, page gutters */
-  --measure:   41rem;   /* 656px — running text (~70 chars) */
-  --wide:      var(--measure);   /* images, code, figures, embeds, hero: one column with the text */
+  --measure:   45rem;   /* 720px — running text (~78 chars) */
+  --wide:      var(--measure);   /* images, code, figures, embeds: one column with the text */
+  --hero:      55rem;   /* 880px — the hero, the one element that runs past the text column */
   --pad: 1.25rem;
 }
 
@@ -232,7 +233,7 @@ aside p {
 .hero img {
   display: block;
   width: 100%;
-  max-width: min(var(--wide), 100%);
+  max-width: min(var(--hero), 100%);
   height: auto;
 }
 /* social links — mono pill chips */
