@@ -10,41 +10,43 @@ series: "PCI Sound on a Modern PC"
 
 In [the last post]({% post_url 2026-11-21-why-did-my-keyboard-freeze %}), I got FM music playing from a [Yamaha YMF724]({% link _hardware/yamaha-ymf724.md %}) in DOS, on my Supermicro X10SAE. A real PCI sound card, on a Haswell Xeon!
 
-But FM is only half of it. The music in most games is FM, but the sound effects (the explosions, the gunshots, the speech) are digitised samples. And those need the other two things on my list: interrupts and DMA.
+But FM is only half of it. Although the music in most games is FM, the sound effects (the explosions, the gunshots, the speech) are digitised samples. And those need the other two things on my list: interrupts and DMA.
+
+ADD MY DIAGRAM WITH THE FOUR DIFFERENT PATHS WE NEED TO ENABLE, ALONG WITH AN APPROPRIATE COMMENT
 
 
 ### Why DMA won't just work
 
-When a game plays a digitised sound, it doesn't send the samples to the card itself. It programs the PC's [8237 DMA controller]({% link _reference/technical-glossary.md %}#dma-controller-8237) to stream them from memory to the card in the background, while the game gets on with everything else.
+Traditionally, when a DOS game plays a digitised sound, it doesn't send the samples to the card itself. It programs the PC's [8237 DMA controller]({% link _reference/technical-glossary.md %}#dma-controller-8237) to stream them from memory to the card in the background, while the game gets on with everything else.
 
-On an ISA card, that was easy. There was a wire running from the card straight to the 8237.
+On an ISA card, that was easy. There was a physical wire running from the ISA slot straight to the 8237.
 
-A PCI card has no such wire. The game still writes its DMA settings to the 8237's ports, and on a modern PC there's still an 8237 inside the chipset to receive them. But that's where they stop. Unlike 220h and 388h, the chipset [claims those ports for itself]({% link _reference/technical-glossary.md %}#positive-decode). [Intel's datasheet](https://www.intel.com/content/dam/www/public/us/en/documents/datasheets/8-series-chipset-pch-datasheet.pdf) lists every one of them under its own DMA controller (Table 9-2), so subtractive decode never sends them on. The card never hears a thing.
+A PCI card has no such wire. The game still writes its DMA settings to the 8237's ports, and on a modern PC there's still an 8237 running inside the chipset to receive them. But that's where the transmission stops. Unlike 220h and 388h, the chipset [claims the DMA ports for itself]({% link _reference/technical-glossary.md %}#positive-decode). [Intel's datasheet](https://www.intel.com/content/dam/www/public/us/en/documents/datasheets/8-series-chipset-pch-datasheet.pdf) lists every one of them under its own DMA controller (Table 9-2), so even with subtractive decode enable, the chipset never sends them on —- and the card never hears a thing.
 
 
 ### The card has its own DMA controller
 
-The YMF724 has a trick up its sleeve. Inside, it has its own copy of the 8237's registers: the same address, count and mode registers, laid out the same way. Back in the late 90s, some chipsets ([Distributed DMA]({% link _reference/technical-glossary.md %}#ddma)) could copy the game's DMA settings into a block like this in hardware.
+The YMF724 has a trick up its sleeve. Inside, it has its own copy of the 8237's registers: the same address, count and mode registers, laid out the same way. Back in the late 90s, some chipsets ([Distributed DMA]({% link _reference/technical-glossary.md %}#ddma)) mechanism could copy a game's DMA settings directly into a block like this in hardware.
 
-Modern chipsets can't. So Yamaha wrote a program that does it in software: `DSDMA`.
+Modern chipsets don’t do that. So Yamaha wrote a program that does it in software: `DSDMA`.
 
 `DSDMA` is a [TSR]({% link _reference/technical-glossary.md %}#tsr). It sits in memory, catches the game's writes to the 8237's ports, and repeats them into the card's own DMA registers. The card then fetches the samples from memory by itself.
 
-I've used it before. It's what got DOS sound working on my [OptiPlex 380]({% post_url 2025-12-28-the-ugly-dell-optiplex-that-became-my-dream-retro-gaming-pc %}), on an Intel ICH7 chipset from 2005. The X10SAE's chipset is almost a decade newer. Would it still work?
+I've used it before. It's what got DOS sound working on my [OptiPlex 380]({% post_url 2025-12-28-the-ugly-dell-optiplex-that-became-my-dream-retro-gaming-pc %}), on an Intel ICH7 chipset from 2005. The X10SAE's chipset is almost a decade newer.
 
 
 ### What about interrupts?
 
-The other half is interrupts. When the card finishes playing a chunk of sound, it raises an [IRQ]({% link _reference/technical-glossary.md %}#irq) to ask the game for the next one.
+The other half of the digitised sound equation is interrupts. When the card finishes playing a chunk of sound, it raises an [IRQ]({% link _reference/technical-glossary.md %}#irq) to ask the game for the next one.
 
-A PCI card's interrupt is handed out by the BIOS at boot. Yamaha's setup tool, `SETUPDS`, reported the card on IRQ 5, which is exactly where most games expect a Sound Blaster. So, on paper, interrupts were fine. I'd find out for sure once something actually played.
+A PCI card's interrupt is allocated by the BIOS at boot. Yamaha's setup tool, `SETUPDS`, reported the card on IRQ 5, which is exactly where most games expect a Sound Blaster. So, on paper, interrupts were fine. I'd find out for sure once something actually played.
 
 
 ### First try: an instant reboot
 
 Yamaha's driver package comes with a batch file, `LOADTSR.BAT`. It runs `SETUPDS`, which checks whether the chipset can do DMA for the card by itself. If it can't, the batch file loads `DSDMA`.
 
-I ran it. `SETUPDS` printed its settings, `DSDMA` printed its banner… and the PC rebooted.
+I ran it. `SETUPDS` printed its settings, `DSDMA` printed its banner… and the PC immediately **rebooted**.
 
 ![The X10SAE's screen just before the reboot. LOADTSR.BAT runs SETUPDS, which reports the Sound Blaster at 220h, IRQ 5, DMA 1, then DSDMA prints "Legacy Audio Emulation Program V1.00".](/img/x10sae-dsdma-loadtsr-before-reboot.jpg)
 *The last thing on screen before the reboot: `DSDMA`'s banner.*
