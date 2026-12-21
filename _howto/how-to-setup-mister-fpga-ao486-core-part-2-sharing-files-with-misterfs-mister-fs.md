@@ -4,6 +4,7 @@ title: "MiSTer AO486 Core Part 2 – Sharing Files With MiSTerFS"
 date: '2021-02-14 22:55:00:00'
 summary: Sharing files with MiSTerFS ...
 tags: [Emulation, How To, MiSTer FPGA, MS-DOS, Retrocomputing, Retrogaming]
+series: "DOS Gaming on MiSTer FPGA"
 ---
 
 You have the [ao486 core setup and DOS installed]({% link _howto/how-to-setup-mister-fpga-ao486-core-part-1-getting-started.md %}), but what’s next?
@@ -90,6 +91,4 @@ That's it for MiSTerFS. You'll come to rely on this a lot for file transfer.
 - [MiSTer AO486 Core Part 3 – Managing Memory]({% link _howto/how-to-setup-mister-fpga-ao486-core-part-3-managing-memory.md %})
 
 
-### Other Guides in this Series
-
-{% include mister-fpga-howto-series.md %}
+{% include series-list.html %}

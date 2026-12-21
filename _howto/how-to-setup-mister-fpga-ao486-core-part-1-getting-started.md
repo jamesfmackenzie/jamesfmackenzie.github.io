@@ -5,6 +5,7 @@ date: '2021-02-06 18:21:00:00'
 summary: Getting started with MS-DOS and the MiSTer ao486 core ...
 image: mister-ao486-doom-2.png
 tags: [Emulation, How To, MiSTer FPGA, MS-DOS, Retrocomputing, Retrogaming]
+series: "DOS Gaming on MiSTer FPGA"
 ---
 
 You’ve followed the [setup guide]({% link _howto/how-to-setup-mister-fpga.md %}) and know how to [copy files to your MiSTer]({% link _howto/how-to-setup-mister-fpga-network-access-and-copying-files.md %}). Now you're ready to try out some cores. Let's start with ao486.
@@ -158,7 +159,5 @@ You're good to go! Doom runs relatively well but is pushing the performance limi
 - [MiSTer AO486 Core Part 2 – Sharing Files With MiSTerFS]({% link _howto/how-to-setup-mister-fpga-ao486-core-part-2-sharing-files-with-misterfs-mister-fs.md %})
 
 
-### Other Guides in this Series
-
-{% include mister-fpga-howto-series.md %}
+{% include series-list.html %}
 

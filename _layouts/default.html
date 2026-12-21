@@ -15,11 +15,11 @@
 	<meta property="og:description" content="{{ description }}"/>
 	{% include head-includes.md %}
 	<title>{{ page.title | default: site.title }}</title>
-	{% if page.series and page.collection == "posts" %}{% assign series_project = site.projects | where: "series", page.series | first %}
+	{% if page.series and page.collection != "projects" %}{% assign series_project = site.projects | where: "series", page.series | first %}
 	<script type="application/ld+json">
 	{
 		"@context": "https://schema.org",
-		"@type": "BlogPosting",
+		"@type": "{% if page.collection == "posts" %}BlogPosting{% else %}Article{% endif %}",
 		"headline": {{ page.title | jsonify }},
 		"url": "{{ page.url | prepend: site.url }}",
 		"datePublished": "{{ page.date | date_to_xmlschema }}",

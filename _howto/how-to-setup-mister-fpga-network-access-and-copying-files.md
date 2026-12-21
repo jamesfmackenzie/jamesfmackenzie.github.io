@@ -71,6 +71,6 @@ You can use <a href="https://en.wikipedia.org/wiki/File_Transfer_Protocol" targe
 That’s the basics! Now you're ready to use some cores. I hope to publish some deep-dives soon. In the meantime find the list of cores on the excellent <a href="https://github.com/MiSTer-devel/Main_MiSTer/wiki" target="_blank">MiSTer wiki</a>.
 
 
-### Other Guides in this Series
+### Related on this site
 
-{% include mister-fpga-howto-series.md %}
+- [DOS Gaming on MiSTer FPGA]({% link _projects/ms-dos-gaming-on-mister-fpga-with-the-ao486-core.md %}) — DOS and Windows 95 gaming on the ao486 core, step by step

@@ -71,6 +71,6 @@ allowfullscreen class="youtube-video"></iframe>
 </div>
 
 
-### Other Guides in this Series
+### Related on this site
 
-{% include mister-fpga-howto-series.md %}
+- [DOS Gaming on MiSTer FPGA]({% link _projects/ms-dos-gaming-on-mister-fpga-with-the-ao486-core.md %}) — DOS and Windows 95 gaming on the ao486 core, step by step

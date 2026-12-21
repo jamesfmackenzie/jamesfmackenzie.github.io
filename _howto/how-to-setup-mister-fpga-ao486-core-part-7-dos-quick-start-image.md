@@ -4,6 +4,7 @@ title: "MiSTer AO486 Core Part 7 – Quick Start DOS Image"
 date: '2021-03-18 00:59:00:00'
 summary: To get gaming fast, download this quick start DOS image ...
 tags: [Emulation, How To, MiSTer FPGA, MS-DOS, Retrocomputing, Retrogaming]
+series: "DOS Gaming on MiSTer FPGA"
 ---
 
 <a href="https://github.com/MiSTer-devel/ao486_MiSTer" target="_blank">ao486</a> is an x86 FPGA core for MiSTer, implementing all features of an 80486SX CPU. Performance-wise, the core is in line with an i486DX-33 CPU, making it perfect for DOS gaming.
@@ -131,7 +132,5 @@ DEVICEHIGH=C:\DRIVERS\OAKCDROM.SYS /D:MSCD001
 ````
 
 
-### Other Guides in this Series
-
-{% include mister-fpga-howto-series.md %}
+{% include series-list.html %}
 

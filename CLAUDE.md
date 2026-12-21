@@ -111,6 +111,12 @@ Page order is always: the page's own text → the series list → Related. The t
 lists are mutually exclusive: don't repeat the series posts, or the project page,
 in a series post's Related list (the kicker already links the project).
 
+A guide called out on the home page by a stub post (`redirect_to:` the guide) is
+handled the same way: the stub is the part, giving the order and the feed label,
+and the list links the stub. The guide carries the same `series:` line too, which
+only gives it the kicker ("Guide · Series") and lets its include print the list.
+"(this post)" can't mark the current part there; that's accepted.
+
 A project page with the same `series:` value becomes the series' landing page. Its
 text stays a hand-written narrative, with hard-coded post links telling the story
 (preludes included); add a new post to the narrative once it's live.

@@ -4,6 +4,7 @@ title: "MiSTer AO486 Core Part 6 – Mouse Support"
 date: '2021-03-13 22:57:00:00'
 summary: Adding mouse support to the MiSTer ao486 core ...
 tags: [Emulation, How To, MiSTer FPGA, MS-DOS, Retrocomputing, Retrogaming]
+series: "DOS Gaming on MiSTer FPGA"
 ---
 
 Many DOS games and applications need mouse support. Here's how to get up and running.
@@ -46,13 +47,5 @@ That's it – you're ready to play some games! Can I recommend Monkey Island?
 ![](/img/mister-ao486-mouse-cutemouse-monkey-island-lucasarts.png)
 
 
-### Related Guides
-
-- [MiSTer AO486 Core Part 4 – Sound and Music Setup]({% link _howto/how-to-setup-mister-fpga-ao486-core-part-4-sound-and-music.md %})
-- [MiSTer AO486 Core Part 5 – Adding CD-ROM Support]({% link _howto/how-to-setup-mister-fpga-ao486-core-part-5-cd-rom-cdrom.md %})
-
-
-### Other Guides in this Series
-
-{% include mister-fpga-howto-series.md %}
+{% include series-list.html %}
 

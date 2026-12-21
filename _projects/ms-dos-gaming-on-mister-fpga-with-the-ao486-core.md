@@ -3,6 +3,7 @@ layout: post
 title: DOS Gaming on MiSTer FPGA
 date: '2021-03-01 12:00:00'
 tags: [Emulation, MiSTer FPGA, MS-DOS, PC, Projects, Retrocomputing, Retrogaming]
+series: "DOS Gaming on MiSTer FPGA"
 status: completed
 ---
 
@@ -25,16 +26,6 @@ I chronicled the whole thing via a series of blog posts (see below).
 A great result!
 
 
-### Project Updates
-
-- [MiSTer AO486 Core Part 1 – Getting Started]({% post_url 2021-02-06-mister-ao486-core-part-1-dos-quick-start %}) - 06 Feb 2021
-- [MiSTer AO486 Core Part 2 – Sharing Files With MiSTerFS]({% post_url 2021-02-14-mister-ao486-core-part-2-transferring-files-with-misterfs %}) - 14 Feb 2021
-- [MiSTer AO486 Core Part 3 – Managing Memory]({% post_url 2021-03-13-mister-ao486-core-part-3-managing-memory %}) - 13 Mar 2021
-- [MiSTer AO486 Core Part 4 – Sound and Music Setup]({% post_url 2021-03-13-mister-ao486-core-part-4-sound-blaster-and-adlib-opl2-opl3-music %}) - 13 Mar 2021
-- [MiSTer AO486 Core Part 5 – Adding CD-ROM Support]({% post_url 2021-03-13-mister-ao486-core-part-5-cd-rom-support %}) - 13 Mar 2021
-- [MiSTer AO486 Core Part 6 – Mouse Support]({% post_url 2021-03-13-mister-ao486-core-part-6-mouse-support %}) - 13 Mar 2021
-- [MiSTer AO486 Core Part 7 – Quick Start DOS Image]({% post_url 2021-03-18-mister-ao486-core-part-7-dos-quick-start-hard-disk-image %}) - 18 Mar 2021
-- [MiSTer AO486 Core Part 8 – Roland MT-32, Sound Canvas Audio via MidiLink]({% post_url 2021-03-28-mister-ao486-core-part-8-midilink-midi-roland-mt-32-sound-canvas %}) - 28 Mar 2021
-- [MiSTer AO486 Core Part 9 – Installing Windows 95]({% post_url 2021-03-28-mister-ao486-core-part-9-windows-95-install %}) - 28 Mar 2021
+{% include series-list.html %}
 
 <br />
