@@ -22,6 +22,8 @@ It started with [I Love Software Rendering]({% post_url 2026-10-13-i-love-softwa
 
 [Why Did My Keyboard Freeze?]({% post_url 2026-11-21-why-did-my-keyboard-freeze %}) is where the real work starts: switching on subtractive decode in the bridge and the chipset, a frozen keyboard, and first sound.
 
+[Getting Sound Effects Working in DOS]({% post_url 2026-12-21-getting-sound-effects-working-in-dos %}) adds the digitised sound effects, with Yamaha's `DSDMA`, a PC with too much memory for DOS, and Doom playing with full sound.
+
 {% include series-list.html %}
 
 More details:

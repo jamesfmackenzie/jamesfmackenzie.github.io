@@ -244,7 +244,7 @@ So why did my keyboard freeze on the Z87-PRO? I still don't know. It could be th
 
 So we have address routing working! The card answers at the right addresses, and the game's accesses reach it.
 
-And FM music works great. But digitised sound (the explosions and speech in most games) also needs the other two requirements: interrupts and DMA. That's the next post.
+And FM music works great. But digitised sound (the explosions and speech in most games) also needs the other two requirements: interrupts and DMA. That's the next post: [Getting Sound Effects Working in DOS]({% post_url 2026-12-21-getting-sound-effects-working-in-dos %}).
 
 
 {% include series-list.html %}

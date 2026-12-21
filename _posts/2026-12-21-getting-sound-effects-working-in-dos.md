@@ -1,18 +1,19 @@
 ---
 layout: post
-title: "Why Did DSDMA Reboot My PC?"
+title: "Getting Sound Effects Working in DOS"
 summary: "FM music is playing from a real PCI sound card in DOS. Now for the hard part: digitised sound effects. Yamaha wrote a tool for exactly this back in 1999. On my Haswell Xeon, it rebooted the PC instantly. What gives?"
 tags: [MS-DOS, PC, Posts, Retrocomputing, Sound Cards]
 series: "PCI Sound on a Modern PC"
+date: '2026-12-21 09:00:00'
 ---
-<!-- DRAFT: post 4 of the five-post plan. Working title; alternatives in the session. -->
 <!-- TODO: hero. No Doom photo exists from this session; candidates are vault photo 54 (clean load) or a new shot of Doom running. -->
 
 In [the last post]({% post_url 2026-11-21-why-did-my-keyboard-freeze %}), I got FM music playing from a [Yamaha YMF724]({% link _hardware/yamaha-ymf724.md %}) in DOS, on my Supermicro X10SAE. A real PCI sound card, on a Haswell Xeon!
 
 But FM is only half of it. Although the music in most games is FM, the sound effects (the explosions, the gunshots, the speech) are digitised samples. And those need the other two things on my list: interrupts and DMA.
 
-ADD MY DIAGRAM WITH THE FOUR DIFFERENT PATHS WE NEED TO ENABLE, ALONG WITH AN APPROPRIATE COMMENT
+![Then: a DOS game wired straight to an ISA sound card through its ports, its IRQ line and a DMA wire. Now: the same game and a PCI card in a PCIe-to-PCI adapter, with each of the four connections an open question.](/img/isa-then-pci-now-diagram.svg)
+*The four problems from the first post. Ports and address routing are done. This post is about the last two: interrupts and DMA.*
 
 
 ### Why DMA won't just work
@@ -21,14 +22,14 @@ Traditionally, when a DOS game plays a digitised sound, it doesn't send the samp
 
 On an ISA card, that was easy. There was a physical wire running from the ISA slot straight to the 8237.
 
-A PCI card has no such wire. The game still writes its DMA settings to the 8237's ports, and on a modern PC there's still an 8237 running inside the chipset to receive them. But that's where the transmission stops. Unlike 220h and 388h, the chipset [claims the DMA ports for itself]({% link _reference/technical-glossary.md %}#positive-decode). [Intel's datasheet](https://www.intel.com/content/dam/www/public/us/en/documents/datasheets/8-series-chipset-pch-datasheet.pdf) lists every one of them under its own DMA controller (Table 9-2), so even with subtractive decode enable, the chipset never sends them on —- and the card never hears a thing.
+A PCI card has no such wire. The game still writes its DMA settings to the 8237's ports, and on a modern PC there's still an 8237 running inside the chipset to receive them. But that's where the transmission stops. Unlike 220h and 388h, the chipset [claims the DMA ports for itself]({% link _reference/technical-glossary.md %}#positive-decode). [Intel's datasheet](https://www.intel.com/content/dam/www/public/us/en/documents/datasheets/8-series-chipset-pch-datasheet.pdf) lists every one of them under its own DMA controller (Table 9-2), so even with subtractive decode enabled, the chipset never sends them on. The card never hears a thing.
 
 
 ### The card has its own DMA controller
 
-The YMF724 has a trick up its sleeve. Inside, it has its own copy of the 8237's registers: the same address, count and mode registers, laid out the same way. Back in the late 90s, some chipsets ([Distributed DMA]({% link _reference/technical-glossary.md %}#ddma)) mechanism could copy a game's DMA settings directly into a block like this in hardware.
+The YMF724 has a trick up its sleeve. Inside, it has its own copy of the 8237's registers: the same address, count and mode registers, laid out the same way. Back in the late 90s, some chipsets had a mechanism, [Distributed DMA]({% link _reference/technical-glossary.md %}#ddma), that could copy a game's DMA settings directly into a block like this in hardware.
 
-Modern chipsets don’t do that. So Yamaha wrote a program that does it in software: `DSDMA`.
+Modern chipsets don't do that. So Yamaha wrote a program that does it in software: `DSDMA`.
 
 `DSDMA` is a [TSR]({% link _reference/technical-glossary.md %}#tsr). It sits in memory, catches the game's writes to the 8237's ports, and repeats them into the card's own DMA registers. The card then fetches the samples from memory by itself.
 
@@ -135,34 +136,11 @@ And it worked! FM music *and* digitised sound effects, from a real PCI sound car
 
 Until the demo ended.
 
-Doom plays a demo on its title screen. Sound and music were perfect throughout, but the moment the demo finished, the game hung. Pressing Esc to end the demo early made it hang earlier. So it wasn't a timer. It was something about the demo ending.
+Doom plays a demo on its title screen. Sound and music were perfect throughout, but the moment the demo finished, the game hung.
 
-My first suspect was the interrupt. Maybe the card wasn't really on IRQ 5? Yamaha's package includes a tool called `YMFIRQ`, but it turned out to set the IRQ, not report it. And it failed whatever number I gave it:
+Duke Nukem 3D was rock solid: FM music and sound effects, no hangs at all.
 
-![YMFIRQ on the X10SAE. With no arguments it prints "usage: ymfirq irq_number". With 7, it prints "YMF724F found." and then "error".](/img/x10sae-ymfirq-error.jpg)
-*`YMFIRQ` finds the card, then gives up.*
-
-Time for `DEBUG` again! Every PCI device records its interrupt number in register 3Ch of its configuration space. So I asked the PCI BIOS to find the card and read that register:
-
-```nasm
-A 100
-MOV AX,B102        ; find a device...
-MOV CX,000D        ;   ...with device ID 000Dh (the YMF724F)
-MOV DX,1073        ;   ...from vendor 1073h (Yamaha)
-XOR SI,SI          ;   ...the first one found
-INT 1A
-MOV AX,B108        ; read a byte...
-MOV DI,003C        ;   ...from register 3Ch: the interrupt line
-INT 1A             ; the byte lands in CL
-INT 3
-```
-<!-- TODO: confirm this matches what was run. The vault records the method (DEBUG, 1073:000D, register 3Ch) and the result, but not the exact script. -->
-
-`CL` came back 05. IRQ 5, exactly as configured. So that wasn't it.
-
-The answer came by accident. I ran Duke Nukem 3D, which played perfectly, FM and sound effects both. Then I went back to Doom, without rebooting. And this time, Doom ran straight through the end of the demo, no hang.
-
-My best guess is that `DSDMA`'s copy of the DMA controller starts out in a slightly confused state. Duke sets up the sound hardware more thoroughly than Doom does, and that leaves it in a good state for the rest of the session. I haven't proven that. But the workaround is easy: run something else that uses sound first, then Doom.
+Doom, though, had a mind of its own. Sometimes it hung at the end of the demo, sometimes it ran straight through. I never found a pattern. Perhaps it isn't the sound card's fault at all.
 
 
 ### Not everything works

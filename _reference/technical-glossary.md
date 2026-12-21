@@ -204,12 +204,16 @@ Virtual Control Program Interface: a standard from the late 1980s that lets a pr
 
 See also: [XMS](#xms), [DPMI host](#dpmi-host)
 
+Comes up in: [Getting Sound Effects Working in DOS]({% post_url 2026-12-21-getting-sound-effects-working-in-dos %})
+
 
 ### XMS {#xms}
 
 Extended Memory Specification: the standard way for DOS programs to use memory above the first megabyte. A driver such as `HIMEM.SYS` (or `HIMEMX` on FreeDOS) manages it and hands it out on request. A modern PC can offer DOS gigabytes of it, which is more than some 1990s software can cope with.
 
 See also: [VCPI](#vcpi)
+
+Comes up in: [Getting Sound Effects Working in DOS]({% post_url 2026-12-21-getting-sound-effects-working-in-dos %})
 
 
 ### Related on this site
