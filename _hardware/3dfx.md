@@ -51,7 +51,7 @@ hero_alt: 3Dfx Original Logo
 {% for page in site.posts %}
   {% if page.tags contains "3Dfx Voodoo" %}
   <li>
-    {% if page.layout == "youtube" %}<img src="/img/youtube-icon.png" style="display: inline-block; vertical-align:middle;" />
+    {% if page.layout == "youtube" %}<img class="post-type-icon" src="/img/youtube-icon.png" alt="" />
     {% elsif page.layout == "tweet" %}<img src="/img/twitter-icon.png" style="display: inline-block; vertical-align:middle;" />
     {% endif %}<a href="{{ page.url }}">{{ page.title }}</a> - {{ page.date | date_to_string }}
   </li>

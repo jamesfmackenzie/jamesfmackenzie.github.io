@@ -49,7 +49,7 @@ A bare DE10-Nano boots MiSTer, but you will want at least the SDRAM board — mo
 {% for post in site.posts %}
   {% if post.tags contains "MiSTer FPGA" and post.layout == "youtube" %}
   <li>
-    <img src="/img/youtube-icon.png" style="display: inline-block; vertical-align:middle;" />
+    <img class="post-type-icon" src="/img/youtube-icon.png" alt="" />
     <a href="{{ post.url }}">{{ post.title }}</a> - {{ post.date | date_to_string }}
   </li>
   {% endif %}

@@ -355,8 +355,8 @@ article { padding: 2rem 0 3rem; }
   margin: 1.8rem 0;
 }
 
-/* body images: framed white card, natural size up to --wide */
-.page-article article img {
+/* body images: framed white card, natural size up to --wide (not inline icons) */
+.page-article article img:not(.post-type-icon) {
   max-width: min(var(--wide), 100%);
   border: 1px solid var(--rule);
   border-radius: 6px;
