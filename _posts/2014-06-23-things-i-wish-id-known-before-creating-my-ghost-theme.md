@@ -4,6 +4,7 @@ title: Things I Wish I'd Known Before Creating My Own Ghost Theme
 date: '2014-06-23 20:40:48'
 summary: Ghost themes make extensive use of Handlebars.js ... 
 tags: [Posts, Programming]
+series: "Building a Custom Ghost Theme"
 ---
 
 ### Ghost themes make extensive use of Handlebars.js
@@ -132,3 +133,5 @@ Handlebars templates can inherit from each other. This really helps to cut down 
 ### You should read the official Ghost Themes documentation
 
 It's really good. Go and check it our [here](http://docs.ghost.org/themes/).
+
+{% include series-list.html %}

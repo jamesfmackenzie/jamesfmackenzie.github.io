@@ -5,6 +5,7 @@ date: '2014-06-10 14:18:00'
 summary: I spent some time reading about Ghost themes today, with a view to creating my own ...
 image: g.png
 tags: [How To, Posts, Programming]
+series: "Building a Custom Ghost Theme"
 ---
 
 I spent some time reading about [Ghost themes](http://marketplace.ghost.org/) today, with a view to [creating my own]({% post_url 2014-04-24-getting-to-grips-with-ghost-themes %}).
@@ -87,3 +88,5 @@ A Ghost theme *must* contain the following two files. Everything else if optiona
 8. Navigate to your blog (mine's at http://localhost:2368/) to see your new theme in action!
 
 Pretty easy huh?
+
+{% include series-list.html %}
