@@ -43,7 +43,7 @@ I've used it before. It's what got DOS sound working on my [OptiPlex 380]({% pos
 
 The other half of the digitised sound equation is interrupts. When the card finishes playing a chunk of sound, it raises an [IRQ]({% link _reference/technical-glossary.md %}#irq) to ask the game for the next one.
 
-A PCI card's interrupt is allocated by the BIOS at boot. Yamaha's setup tool, `SETUPDS`, reported the card on IRQ 5, which is exactly where most games expect a Sound Blaster. So, on paper, interrupts were fine. I'd find out for sure once something actually played.
+A PCI card's interrupt is allocated by the BIOS at boot. Yamaha's setup tool, `SETUPDS`, reports the card on IRQ 5, which is exactly where most games expect a Sound Blaster. So, on paper, interrupts should be fine. We'll find out for sure once something actually plays.
 
 
 ### First try: an instant reboot
@@ -62,11 +62,11 @@ My first thought was the motherboard. Server boards like this one have a watchdo
 
 ### Too much memory!
 
-It turns out this is a known `DSDMA` bug. Searching Vogons, I found [this tip from 2020](https://www.vogons.org/viewtopic.php?p=907658#p907658): "you'll either want to have himem limit visible memory to 512mb or less or DSDMA will reboot your machine."
+Searching Vogons, I found [this tip from 2020](https://www.vogons.org/viewtopic.php?p=907658#p907658): "you'll either want to have himem limit visible memory to 512mb or less or DSDMA will reboot your machine."
 
-So the cause was **too much memory**! `DSDMA` dates from 1999, and it falls over when there's too much [extended memory (XMS)]({% link _reference/technical-glossary.md %}#xms) available.
+So it's a known `DSDMA` bug, and the cause is **too much memory**! `DSDMA` dates from 1999, and it falls over when there's too much [extended memory (XMS)]({% link _reference/technical-glossary.md %}#xms) available.
 
-The X10SAE has 32GB, and DOS was offering about 3.5GB of it. Way too much!
+The X10SAE has 32GB, and DOS is offering about 3.5GB of it. Way too much!
 
 The fix is to tell DOS's memory manager to hand out less. `HIMEMX` can do that, with its `/MAX` setting. So I swapped it in for the `JEMMEX` my USB stick was using.
 
@@ -75,11 +75,11 @@ The fix is to tell DOS's memory manager to hand out less. `HIMEMX` can do that, 
 ![The X10SAE's screen. LOADTSR.BAT fails with "DOS/16M error: [40] not enough available extended memory (XMIN)", then DSDMA says it "requires an expanded memory manager such as EMM386.EXE with VCPI support". MEM straight after shows 3,553,043K of extended memory free.](/img/x10sae-dsdma-errors-and-mem-before-cap.jpg)
 *Two errors at once, and `MEM` showing about 3.5GB still free.*
 
-Two errors. The first complains about too little extended memory. That was odd, because `MEM` showed my cap hadn't even taken effect: about 3.5GB was still free. I never did work that one out.
+Two errors. The first complains about too little extended memory. That's odd, because `MEM` shows my cap hasn't even taken effect: about 3.5GB is still free. A mystery for another day.
 
-The second asks for an "expanded memory manager… with [VCPI]({% link _reference/technical-glossary.md %}#vcpi) support". That makes sense once you know how `DSDMA` catches the game's writes. It uses the CPU's protected mode, through a memory manager like `EMM386`, to watch for accesses to the 8237's ports. `JEMMEX` had been doing that job, and `HIMEMX` doesn't.
+The second asks for an "expanded memory manager… with [VCPI]({% link _reference/technical-glossary.md %}#vcpi) support". That makes sense once you know how `DSDMA` catches the game's writes. It uses the CPU's protected mode, through a memory manager like `EMM386`, to watch for accesses to the 8237's ports. `JEMMEX` was doing that job, and `HIMEMX` doesn't.
 
-So I used both: `HIMEMX` for the memory, capped at 512MB (the figure from the Vogons tip), and the full `JEMM386` on top for VCPI. Here's the final `CONFIG.SYS`:
+So let's use both: `HIMEMX` for the memory, capped at 512MB (the figure from the Vogons tip), and the full `JEMM386` on top for VCPI. Here's the final `CONFIG.SYS`:
 
 ```
 DOS=HIGH
@@ -98,9 +98,9 @@ And this time, `DSDMA` loaded cleanly:
 
 ### One more gap
 
-There was one more catch. Games find the card through the [`BLASTER` variable]({% link _reference/technical-glossary.md %}#blaster-variable), and after `LOADTSR.BAT` it wasn't set.
+There's one more catch. Games find the card through the [`BLASTER` variable]({% link _reference/technical-glossary.md %}#blaster-variable), and after `LOADTSR.BAT` it isn't set.
 
-Reading the batch file, I could see why. It only sets `BLASTER` when the chipset can do the DMA by itself. When it loads `DSDMA` instead, it skips that line:
+Reading the batch file, I can see why. It only sets `BLASTER` when the chipset can do the DMA by itself. When it loads `DSDMA` instead, it skips that line:
 
 ```
 @echo off
@@ -120,9 +120,9 @@ It looks like a plain mistake in Yamaha's file. I added the same `set blaster` l
 
 ### The real test: Doom
 
-Yamaha's own test programs weren't much help. `FMMIDI` and `SBTEST` just gave me error codes (5, then 8) with no explanation.
+Yamaha's own test programs aren't much help. `FMMIDI` and `SBTEST` just give me error codes (5, then 8) with no explanation.
 
-So I went straight to the real test: Doom.
+So let's go straight to the real test: Doom.
 
 And it worked! FM music *and* digitised sound effects, from a real PCI sound card, in DOS, on a Haswell Xeon. That means the whole chain works: the game's DMA settings reach the card through `DSDMA`, and the card's interrupt reaches the game on IRQ 5.
 
@@ -130,32 +130,32 @@ And it worked! FM music *and* digitised sound effects, from a real PCI sound car
 <!-- TODO: a Doom video or photo would land this moment. Nothing was captured in this session. -->
 
 
-### Then Doom hung
+### Then Doom hangs
 
 Until the demo ended.
 
-Doom plays a demo on its title screen. Sound and music were perfect throughout, but the moment the demo finished, the game hung.
+Doom plays a demo on its title screen. Sound and music are perfect throughout, but the moment the demo finishes, the game hangs.
 
-Duke Nukem 3D was rock solid: FM music and sound effects, no hangs at all.
+Duke Nukem 3D is rock solid: FM music and sound effects, no hangs at all.
 
-Doom, though, had a mind of its own. Sometimes it hung at the end of the demo, sometimes it ran straight through. I never found a pattern. Perhaps it isn't the sound card's fault at all.
+Doom, though, has a mind of its own. Sometimes it hangs at the end of the demo, sometimes it runs straight through. I can't find a pattern. Perhaps it isn't the sound card's fault at all.
 
 
 ### Not everything works
 
-Quake was another story. It refused to start its sound at all:
+Quake is another story. It refuses to start its sound at all:
 
 ![Quake 1.06 starting on the X10SAE. Under "Sound Initialization" it says "Could not reset SBS_Init: SNDDMA_Init failed."](/img/x10sae-quake-snddma-init-failed.jpg)
 *Quake couldn't get its sound going under `DSDMA`.*
 
-The IRQ was fine, so that wasn't the problem. I didn't find the cause that night. <!-- TODO: decide how much of the later finding to tease here (a Jemm exception under DSDMA's own DPMI host). -->
+Doom and Duke prove the IRQ works, so that's not it. Something else is going on. I'll come back to Quake, and to Doom's hang, in a later post.
 
 
 ### What's next
 
 So the YMF724 works! Doom and Duke Nukem 3D both play with full sound, through a PCI card, on one of the fastest PCs that can still do this. Yamaha's 1999 software is doing a lot of the heavy lifting, though, and it has its quirks.
 
-The YMF724 is the easy card, because Yamaha wrote `DSDMA` for it. Next, I tried a card with no such tool: the ESS Solo-1. That's the next post.
+The YMF724 is the easy card, because Yamaha wrote `DSDMA` for it. Next up is a card with no such tool: the ESS Solo-1. That's the next post.
 
 
 {% include series-list.html %}
