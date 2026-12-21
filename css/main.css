@@ -37,8 +37,8 @@
 
   /* layout */
   --wrap:      58rem;   /* 928px — header, footer, feed, page gutters */
-  --wide:      47rem;   /* 752px — images, code, figures, embeds */
   --measure:   41rem;   /* 656px — running text (~70 chars) */
+  --wide:      var(--measure);   /* images, code, figures, embeds, hero: one column with the text */
   --pad: 1.25rem;
 }
 
@@ -115,6 +115,7 @@ pre {
   padding: 1rem 1.15rem;
   border-radius: 7px;
   overflow: auto;
+  max-width: min(var(--wide), 100%);
   margin: 1.8rem 0;
 }
 pre code {
@@ -231,6 +232,7 @@ aside p {
 .hero img {
   display: block;
   width: 100%;
+  max-width: min(var(--wide), 100%);
   height: auto;
 }
 /* social links — mono pill chips */
@@ -335,7 +337,7 @@ main { margin-bottom: 3rem; }
 article { padding: 2rem 0 3rem; }
 :is(.page-listing, .page-sitemap) article { padding-bottom: 2.5rem; }
 
-/* running text sits at the reading measure; media may run to --wrap */
+/* running text sits at the reading measure; media stays in the same column (--wide) */
 :is(.page-article, .page-listing, .page-sitemap) article .row > :is(p, ul, ol, h2, h3, h4, blockquote, dl) {
   max-width: var(--measure);
 }

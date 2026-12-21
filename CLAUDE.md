@@ -203,7 +203,9 @@ Model page: `_hardware/dell-optiplex-760.md`.
 layout). Ground `#f8f5ef` (warm paper), ink `#222a33`, accent `#0f8576`, dark code
 blocks. **Source Serif 4** body / **Space Grotesk** headings + UI (loaded in
 `_includes/head-includes.md`); `code.css` is the matching dark syntax theme. Layout is
-a centred column: ~928px chrome, ~752px media, ~656px running text, all left-aligned.
+a centred column: ~928px chrome, and one ~656px column, left-aligned, shared by running
+text and all media (hero, images, code, embeds, tables). `--wide` equals `--measure`
+on purpose: nothing in an article sticks out past the text's right edge.
 Keep new CSS token-driven and in that file.
 
 CSS conventions (learned the hard way — see the Sep 2026 tweet-stats alignment bugs):
@@ -255,8 +257,8 @@ CSS conventions (learned the hard way — see the Sep 2026 tweet-stats alignment
 
 - `img/` is a single flat folder — no subfolders. Reference every image as `/img/<file>`.
 - **`hero:`** — the lead image, in frontmatter (filename only; `hero_alt:`,
-  `hero_caption:` optional). Rendered frameless in a fixed slot below the title, wider
-  than the text column, sitting directly on the ground colour `#f8f5ef`.
+  `hero_caption:` optional). Rendered frameless in a fixed slot below the title, the
+  same width as the text column, sitting directly on the ground colour `#f8f5ef`.
 - Hero images are **re-matted onto `#f8f5ef` and margin-trimmed** by
   `tools/hero-rematte.py` (transparent → composite; near-white studio bg → replace;
   trim dead space, never below 50% of a dimension; opaque photo-PNGs → JPEG with refs
