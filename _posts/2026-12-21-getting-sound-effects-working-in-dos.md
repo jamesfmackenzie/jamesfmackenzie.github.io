@@ -5,8 +5,11 @@ summary: "FM music is playing from a real PCI sound card in DOS. Now for the har
 tags: [MS-DOS, PC, Posts, Retrocomputing, Sound Cards]
 series: "PCI Sound on a Modern PC"
 date: '2026-12-21 09:00:00'
+hero: yamaha-ymf724-card.jpg
+hero_alt: My Yamaha YMF724 PCI sound card
+hero_caption: "My own YMF724, the card in this post."
 ---
-<!-- TODO: hero. No Doom photo exists from this session; candidates are vault photo 54 (clean load) or a new shot of Doom running. -->
+<!-- TODO: swap the hero for a photo of Doom running on the X10SAE with the YMF724, once taken. -->
 
 In [the last post]({% post_url 2026-11-21-why-did-my-keyboard-freeze %}), I got FM music playing from a [Yamaha YMF724]({% link _hardware/yamaha-ymf724.md %}) in DOS, on my Supermicro X10SAE. A real PCI sound card, on a Haswell Xeon!
 
@@ -56,8 +59,6 @@ Every time. Straight after the banner, before anything else printed.
 
 My first thought was the motherboard. Server boards like this one have a watchdog that resets the machine if it thinks it has hung. But the BIOS's Watch Dog Function was already disabled. Next I tried turning off WHEA, the board's hardware error reporting. Still a reboot.
 
-<!-- TODO: optional photo 49 (the BIOS's Watch Dog Function setting). -->
-
 
 ### Too much memory!
 
@@ -67,18 +68,18 @@ So the cause was **too much memory**! `DSDMA` dates from 1999, and it falls over
 
 The X10SAE has 32GB, and DOS was offering about 3.5GB of it. Way too much!
 
-The fix is to tell DOS's memory manager to hand out less. I use `HIMEMX`, which takes a `/MAX` setting. My first try was 64MB, to be safe.
+The fix is to tell DOS's memory manager to hand out less. `HIMEMX` can do that, with its `/MAX` setting. So I swapped it in for the `JEMMEX` my USB stick was using.
 
-That was too far the other way. `DSDMA` stopped rebooting, but now it wouldn't load at all:
+`DSDMA` stopped rebooting. But now it wouldn't load at all:
 
-![The X10SAE's screen. LOADTSR.BAT fails with "DOS/16M error: [40] not enough available extended memory (XMIN)", then DSDMA says it "requires an expanded memory manager such as EMM386.EXE with VCPI support".](/img/x10sae-dsdma-xmin-and-vcpi-errors.jpg)
-*Two errors at once: not enough memory, and no VCPI.*
+![The X10SAE's screen. LOADTSR.BAT fails with "DOS/16M error: [40] not enough available extended memory (XMIN)", then DSDMA says it "requires an expanded memory manager such as EMM386.EXE with VCPI support". MEM straight after shows 3,553,043K of extended memory free.](/img/x10sae-dsdma-errors-and-mem-before-cap.jpg)
+*Two errors at once, and `MEM` showing about 3.5GB still free.*
 
-Two errors. The first says 64MB is below the minimum `DSDMA` needs. The second asks for an "expanded memory manager… with [VCPI]({% link _reference/technical-glossary.md %}#vcpi) support".
+Two errors. The first complains about too little extended memory. That was odd, because `MEM` showed my cap hadn't even taken effect: about 3.5GB was still free. I never did work that one out.
 
-That second one makes sense once you know how `DSDMA` catches the game's writes. It uses the CPU's protected mode, through a memory manager like `EMM386`, to watch for accesses to the 8237's ports. My USB stick was booting `JEMMEX` with expanded memory turned off. So I swapped it for the full `JEMM386`.
+The second asks for an "expanded memory manager… with [VCPI]({% link _reference/technical-glossary.md %}#vcpi) support". That makes sense once you know how `DSDMA` catches the game's writes. It uses the CPU's protected mode, through a memory manager like `EMM386`, to watch for accesses to the 8237's ports. `JEMMEX` had been doing that job, and `HIMEMX` doesn't.
 
-512MB turned out to be the sweet spot. Here's the final `CONFIG.SYS`:
+So I used both: `HIMEMX` for the memory, capped at 512MB (the figure from the Vogons tip), and the full `JEMM386` on top for VCPI. Here's the final `CONFIG.SYS`:
 
 ```
 DOS=HIGH
@@ -88,7 +89,6 @@ DEVICE=\BIN\JEMM386.EXE              ; the full version, with VCPI
 
 ![MEM on the X10SAE after the fix: 3,553,200K of extended memory in total, with 523,963K free.](/img/x10sae-mem-after-512mb-xms-cap.jpg)
 *After the fix: about 512MB of extended memory free.*
-<!-- TODO: optional photo 52 (MEM before the fix) as an image-row pair. -->
 
 And this time, `DSDMA` loaded cleanly:
 
@@ -116,8 +116,6 @@ DSDMA
 ```
 
 It looks like a plain mistake in Yamaha's file. I added the same `set blaster` line under `DSDMA`, so it's set either way.
-
-<!-- TODO: optional photo 55 (SET showing no BLASTER, then TYPE LOADTSR.BAT). -->
 
 
 ### The real test: Doom
